@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+  >
+  <title>EmojiCraft</title>
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/emojis.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="" width="38" height="38">
+        <div class="brand__text">
+          <div class="brand__line">
+            <span class="brand__wordmark">EmojiCraft</span>
+            <span class="brand__suffix">Reference</span>
+          </div>
+          <span class="brand__byline">Emoji reference &amp; copy desk</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-switch" role="group" aria-label="Appearance">
+          <button type="button" class="theme-switch__btn" data-theme-choice="light" aria-pressed="true" title="Use the light theme">
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <circle cx="8" cy="8" r="3"></circle>
+              <path d="M8 1.2v1.4M8 13.4v1.4M1.2 8h1.4M13.4 8h1.4M3.2 3.2l1 1M11.8 11.8l1 1M12.8 3.2l-1 1M4.2 11.8l-1 1"></path>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-switch__btn" data-theme-choice="dark" aria-pressed="false" title="Use the dark theme">
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.4 9.6A5.7 5.7 0 0 1 6.4 2.6a5.7 5.7 0 1 0 7 7Z"></path>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn--header" id="about-btn">About</button>
+      </div>
+    </header>
+
+    <main class="app-body">
+      <aside class="panel sidebar" aria-label="Emoji categories">
+        <div class="panel__strip">
+          <span class="panel__strip-title">Categories</span>
+          <span class="panel__strip-meta numeric" id="category-total">—</span>
+        </div>
+        <div class="sidebar__list" id="category-list"></div>
+        <div class="panel__foot sidebar__foot">
+          <label class="choice choice--check" for="skin-toggle">
+            <input type="checkbox" id="skin-toggle" checked>
+            <span>Skin tones</span>
+          </label>
+          <span class="sidebar__hint" id="skin-hint">—</span>
+        </div>
+      </aside>
+
+      <section class="panel emoji-panel" aria-label="Emoji library">
+        <div class="panel__strip">
+          <span class="panel__strip-title">Emoji</span>
+          <span class="panel__strip-meta">Emoji <span id="emoji-version-strip">—</span> · offline</span>
+        </div>
+
+        <div class="emoji-toolbar">
+          <div class="search-field">
+            <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="6.8" cy="6.8" r="4.6"></circle>
+              <path d="m10.3 10.3 3.4 3.4"></path>
+            </svg>
+            <input
+              type="search"
+              class="input search-field__input"
+              id="search"
+              placeholder="Search name, keyword, or shortcode…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search emoji"
+            >
+            <button type="button" class="search-field__clear" id="search-clear" aria-label="Clear search" title="Clear search (Esc)" hidden>
+              <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="m4 4 8 8M12 4l-8 8"></path>
+              </svg>
+            </button>
+          </div>
+          <span class="result-count numeric" id="result-count" aria-live="polite">—</span>
+        </div>
+
+        <div class="emoji-scroll" id="emoji-scroll">
+          <div class="emoji-results" id="emoji-results"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <p class="empty-state__title">No emoji found</p>
+            <p class="empty-state__text" id="empty-text">Try a different keyword or category.</p>
+            <button type="button" class="btn btn--secondary btn--sm" id="empty-clear">Clear search &amp; category</button>
+          </div>
+        </div>
+
+        <div class="panel__foot copybar">
+          <span class="copybar__label">Copy bar</span>
+          <input
+            type="text"
+            class="input copybar__input"
+            id="copybar-input"
+            placeholder="Shift-click tiles to collect emoji…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Emoji copy bar"
+          >
+          <button type="button" class="btn btn--secondary" id="copybar-copy" disabled>Copy</button>
+          <button type="button" class="btn btn--ghost" id="copybar-clear" disabled>Clear</button>
+        </div>
+      </section>
+
+      <aside class="panel detail" aria-label="Emoji details">
+        <div class="panel__strip">
+          <span class="panel__strip-title">Selection</span>
+          <span class="panel__strip-meta" id="detail-strip">Click any emoji</span>
+        </div>
+
+        <div class="detail__body">
+          <div class="detail__preview">
+            <span class="detail__glyph" id="detail-emoji" aria-hidden="true">🙂</span>
+          </div>
+
+          <div class="detail__heading">
+            <h2 class="detail__title" id="detail-label">Choose an emoji</h2>
+            <p class="detail__sub" id="detail-sub">Click a tile to copy it instantly.</p>
+          </div>
+
+          <div class="detail__actions">
+            <button type="button" class="btn btn--primary" id="detail-copy" disabled>Copy emoji</button>
+            <button type="button" class="btn btn--secondary" id="detail-add" disabled>Add to copy bar</button>
+          </div>
+
+          <div class="detail__fields">
+            <div class="detail-field">
+              <span class="detail-field__label">Codepoints</span>
+              <code class="detail-field__value mono" id="detail-codepoints">—</code>
+            </div>
+            <div class="detail-field">
+              <span class="detail-field__label">Shortcode</span>
+              <code class="detail-field__value mono" id="detail-shortcode">—</code>
+            </div>
+            <div class="detail-field">
+              <span class="detail-field__label">Hexcode</span>
+              <code class="detail-field__value mono" id="detail-hexcode">—</code>
+            </div>
+            <div class="detail-field">
+              <span class="detail-field__label">Emoji version</span>
+              <span class="detail-field__value" id="detail-version">—</span>
+            </div>
+            <div class="detail-field" id="detail-tone-row" hidden>
+              <span class="detail-field__label">Skin tone</span>
+              <span class="detail-field__value" id="detail-tone">—</span>
+            </div>
+          </div>
+
+          <div class="detail__section">
+            <div class="detail__section-head">
+              <span>Keywords</span>
+              <span class="meta numeric" id="detail-keyword-count"></span>
+            </div>
+            <div class="chips" id="detail-keywords"></div>
+          </div>
+        </div>
+
+        <div class="detail__recent">
+          <div class="column-head">Recently copied</div>
+          <div class="recent-grid" id="recent-grid">
+            <span class="recent-empty" id="recent-empty">Copied emoji will appear here.</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span class="status-line" id="status-line">Ready</span>
+      <span class="app-footer__device" id="device-line">Light · Offline · v0.1.0</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__emoji" id="toast-emoji" aria-hidden="true"></span>
+    <span class="toast__body">
+      <span class="toast__title" id="toast-title"></span>
+      <span class="toast__detail" id="toast-detail"></span>
+    </span>
+  </div>
+
+  <dialog class="dialog about-dialog" id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog__head">
+      <span class="dialog__title" id="about-title">About EmojiCraft</span>
+      <button type="button" class="btn btn--ghost btn--icon" id="about-close" aria-label="Close about dialog">×</button>
+    </div>
+    <div class="dialog__body">
+      <div class="about-brand">
+        <img src="assets/logo.png" alt="" width="52" height="52">
+        <div>
+          <span class="about-brand__name">EmojiCraft</span>
+          <span class="about-brand__version" id="about-version">Version 0.1.0</span>
+        </div>
+      </div>
+
+      <p class="about-lead">
+        An offline emoji reference for chats, documents, and code. Click any tile to copy it,
+        or shift-click to collect a string in the copy bar.
+      </p>
+
+      <dl class="about-facts">
+        <dt>Library</dt>
+        <dd id="about-total">—</dd>
+        <dt>Data</dt>
+        <dd id="about-data">—</dd>
+        <dt>Platform</dt>
+        <dd id="about-platform">—</dd>
+        <dt>Artwork</dt>
+        <dd>Noto Color Emoji, bundled for consistent coverage</dd>
+      </dl>
+
+      <h3>Shortcuts</h3>
+      <ul class="shortcut-list">
+        <li><span>Copy an emoji</span><span><kbd>Click</kbd></span></li>
+        <li><span>Add to the copy bar</span><span><kbd>Shift</kbd> + <kbd>Click</kbd></span></li>
+        <li><span>Focus search</span><span><kbd>Ctrl</kbd> + <kbd>F</kbd></span></li>
+        <li><span>Clear search</span><span><kbd>Esc</kbd></span></li>
+        <li><span>Move through the grid</span><span><kbd>Arrow keys</kbd></span></li>
+        <li><span>Copy the copy bar</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></li>
+      </ul>
+
+      <p class="about-note" id="about-license">—</p>
+    </div>
+    <div class="dialog__foot">
+      <button type="button" class="btn btn--primary" id="about-ok">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>

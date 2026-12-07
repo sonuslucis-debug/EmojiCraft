@@ -1,0 +1,65 @@
+{
+  "name": "emojicraft",
+  "productName": "EmojiCraft",
+  "version": "0.1.0",
+  "description": "An offline emoji reference with instant copy, search, and light/dark themes.",
+  "main": "src/main/main.js",
+  "author": "Sonus Lucis",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "data": "node scripts/build-emoji-data.mjs",
+    "start": "electron .",
+    "dist": "npm run data && electron-builder --win portable",
+    "dist:mac": "npm run data && electron-builder --mac dmg",
+    "smoke": "node scripts/run-smoke.mjs",
+    "check:font": "python scripts/check-font-coverage.py"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "5.3.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "emojibase-data": "18.0.0"
+  },
+  "build": {
+    "appId": "com.sonuslucis.emojicraft",
+    "productName": "EmojiCraft",
+    "copyright": "Copyright © 2026 Sonus Lucis",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "src/renderer/fonts/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "EmojiCraft-${version}-portable.exe"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.reference",
+      "icon": "build/icon.png"
+    },
+    "dmg": {
+      "artifactName": "EmojiCraft-${version}.dmg"
+    }
+  }
+}
