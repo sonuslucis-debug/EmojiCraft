@@ -114,7 +114,18 @@
             aria-label="Emoji copy bar"
           >
           <button type="button" class="btn btn--secondary" id="copybar-copy" disabled>Copy</button>
-          <button type="button" class="btn btn--ghost" id="copybar-clear" disabled>Clear</button>
+          <button
+            type="button"
+            class="btn btn--ghost btn--icon copybar__clear"
+            id="copybar-clear"
+            aria-label="Clear copy bar"
+            title="Clear copy bar"
+            disabled
+          >
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="m4 4 8 8M12 4l-8 8"></path>
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -223,6 +234,18 @@
         <dt>Artwork</dt>
         <dd>Noto Color Emoji, bundled for consistent coverage</dd>
       </dl>
+
+      <h3>Credits</h3>
+      <ul class="credit-list">
+        <li>
+          <span>Design</span>
+          <span>Sonus Lucis · <a class="about-link" href="https://sonuslucis.com" data-external>sonuslucis.com</a></span>
+        </li>
+        <li>
+          <span>Programming</span>
+          <span>DeepSeek V4.1 Flash Free</span>
+        </li>
+      </ul>
 
       <h3>Shortcuts</h3>
       <ul class="shortcut-list">

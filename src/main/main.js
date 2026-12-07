@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, Menu, clipboard, ipcMain, nativeTheme, screen } = require('electron');
+const { app, BrowserWindow, Menu, clipboard, ipcMain, nativeTheme, screen, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -216,6 +216,18 @@ if (!gotLock) {
       electron: process.versions.electron,
       chrome: process.versions.chrome,
     }));
+
+    ipcMain.handle('app:open-external', async (_event, url) => {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:') return false;
+        if (parsed.hostname !== 'sonuslucis.com' && parsed.hostname !== 'www.sonuslucis.com') return false;
+        await shell.openExternal(parsed.toString());
+        return true;
+      } catch {
+        return false;
+      }
+    });
 
     createWindow();
 

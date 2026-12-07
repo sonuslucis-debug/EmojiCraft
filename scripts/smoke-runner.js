@@ -63,6 +63,17 @@ async function runSmoke(window) {
   });
 
   window.setContentSize(1340, 860);
+  /* Start from a known state so persisted theme, skin-tone, and recent choices
+     from an earlier session cannot skew the results or screenshots. */
+  await exec(
+    window,
+    `(() => {
+      localStorage.removeItem('emojicraft.theme');
+      localStorage.removeItem('emojicraft.skins');
+      localStorage.removeItem('emojicraft.recent');
+      return window.emojiCraft?.setTheme?.('light') ?? true;
+    })()`,
+  );
   window.webContents.reload();
   await delay(300);
   await waitForReady(window);
@@ -210,6 +221,25 @@ async function runSmoke(window) {
   );
   report.screenshots.light = await capture(window, 'emojicraft-light.png');
 
+  await exec(window, `document.querySelector('#about-btn')?.click(); true`);
+  await delay(200);
+  report.checks.about = await exec(
+    window,
+    `(() => {
+      const link = document.querySelector('.about-link');
+      const credits = [...document.querySelectorAll('.credit-list li')].map((row) => row.textContent.replace(/\\s+/g, ' ').trim());
+      return {
+        open: document.querySelector('#about-dialog')?.open,
+        designHref: link?.href,
+        designText: link?.textContent?.trim(),
+        credits
+      };
+    })()`,
+  );
+  report.screenshots.about = await capture(window, 'emojicraft-about.png');
+  await exec(window, `document.querySelector('#about-ok')?.click(); true`);
+  await delay(150);
+
   await exec(window, `document.querySelector('[data-theme-choice="dark"]')?.click(); true`);
   await delay(350);
   report.checks.darkTheme = await exec(
@@ -246,6 +276,17 @@ async function runSmoke(window) {
 
   await exec(window, `document.querySelector('[data-theme-choice="light"]')?.click(); true`);
   await delay(200);
+
+  await exec(window, `document.querySelector('#copybar-clear')?.click(); true`);
+  await delay(150);
+  report.checks.copyBarClear = await exec(
+    window,
+    `(() => ({
+      value: document.querySelector('#copybar-input')?.value,
+      clearDisabled: document.querySelector('#copybar-clear')?.disabled,
+      copyDisabled: document.querySelector('#copybar-copy')?.disabled
+    }))()`,
+  );
 
   report.finishedAt = new Date().toISOString();
   fs.writeFileSync(path.join(artifactsDir, 'smoke-report.json'), JSON.stringify(report, null, 2), 'utf8');

@@ -93,4 +93,5 @@ which in turn draws on Unicode CLDR. Interface type is Montserrat and emoji
 artwork is Noto Color Emoji; both are licensed under the SIL Open Font License
 1.1. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the full texts.
 
-EmojiCraft itself is private software by Sonus Lucis.
+EmojiCraft itself is private software by Sonus Lucis. Design by
+[Sonus Lucis](https://sonuslucis.com).

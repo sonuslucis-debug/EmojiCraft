@@ -1106,6 +1106,11 @@ code, kbd {
   height: 28px;
 }
 
+.copybar__clear {
+  width: 28px;
+  padding: 0;
+}
+
 /* ==========================================================================
    10 · DETAILS PANEL
    ========================================================================== */
@@ -1473,6 +1478,40 @@ code, kbd {
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--border-faint);
   font-size: var(--text-md);
+}
+
+.credit-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-faint);
+  font-size: var(--text-md);
+}
+
+.credit-list li > span:first-child {
+  color: var(--text-muted);
+}
+
+.credit-list li > span:last-child {
+  text-align: right;
+}
+
+.about-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.about-link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent);
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .shortcut-list li span:last-child {

@@ -86,6 +86,10 @@
       area.remove();
       return ok;
     },
+    async openExternal(url) {
+      window.open(url, '_blank', 'noopener');
+      return true;
+    },
   };
 
   const api = window.emojiCraft ?? browserFallback;
@@ -768,6 +772,13 @@
     });
     els.copybarCopy.addEventListener('click', copyCopybar);
     els.copybarClear.addEventListener('click', clearCopybar);
+
+    for (const link of $$('a[data-external]')) {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        api.openExternal?.(link.href);
+      });
+    }
 
     els.detailCopy.addEventListener('click', () => {
       const entry = entryById.get(state.selectedId);
