@@ -24,6 +24,14 @@ between light and dark themes.
 - **Keyboard friendly.** Arrow-key grid navigation, `Ctrl+F` to search, and
   `Ctrl+Enter` to copy the copy bar.
 
+## Download
+
+Get the latest Windows portable build from
+[Releases](https://github.com/sonuslucis-debug/EmojiCraft/releases/latest).
+`EmojiCraft-0.1.0-portable.exe` is self-contained; run it directly, no installer
+or admin rights needed. It is unsigned, so SmartScreen may ask for confirmation
+the first time (More info → Run anyway).
+
 ## Run in development
 
 Requires Node.js 22.12 or newer.
@@ -93,5 +101,5 @@ which in turn draws on Unicode CLDR. Interface type is Montserrat and emoji
 artwork is Noto Color Emoji; both are licensed under the SIL Open Font License
 1.1. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the full texts.
 
-EmojiCraft itself is private software by Sonus Lucis. Design by
+EmojiCraft is © Sonus Lucis. Design by
 [Sonus Lucis](https://sonuslucis.com).
